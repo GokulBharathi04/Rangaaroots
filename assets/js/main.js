@@ -189,6 +189,30 @@
       <footer><span class="avatar" aria-hidden="true">${r.name.replace(/^S\. /, "")[0]}</span><span><b>${r.name}</b>${r.place}</span></footer>
     </article>`).join("");
 
+  /* ---------- Certificates: a click opens the full page in a dialog ---------- */
+  // the thumbnail shows at once, enlarged; the full image replaces it once decoded
+  const certDialog = $("#certDialog");
+  const certImg = $(".lightbox__img", certDialog);
+  let certShown = null;
+  $$(".cert__thumb").forEach((btn) => btn.addEventListener("click", () => {
+    const thumb = $("img", btn);
+    certShown = btn;
+    certImg.src = thumb.currentSrc || thumb.src;
+    certImg.alt = thumb.alt;
+    certDialog.setAttribute("aria-label", thumb.alt);
+    const full = new Image();
+    full.src = btn.dataset.full;
+    full.decode().then(() => { if (certShown === btn) certImg.src = full.src; }, () => {});
+    certDialog.showModal();
+    window.Scroll.stop();
+    if (!M.reduce) certImg.animate([{ opacity: 0, translate: "0 24px" }, { opacity: 1, translate: "0 0" }], { duration: 700, easing: "cubic-bezier(.16,1,.3,1)" });
+  }));
+  certDialog.addEventListener("close", () => { certShown = null; window.Scroll.start(); });
+  // the close button, or a click on the dark surround (the dialog itself, not the certificate)
+  certDialog.addEventListener("click", (e) => {
+    if (e.target === certDialog || e.target.closest(".lightbox__close")) certDialog.close();
+  });
+
   /* ---------- Footer ---------- */
   $("#footAddr").textContent = brand.address;
   $("#year").textContent = new Date().getFullYear();
