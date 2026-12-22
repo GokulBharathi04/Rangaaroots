@@ -20,7 +20,7 @@
   <link rel="preload" href="assets/fonts/cormorant-garamond-italic-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/vendor/lenis/lenis.css">
-  <link rel="stylesheet" href="assets/css/styles.css?v=33">
+  <link rel="stylesheet" href="assets/css/styles.css?v=34">
 </head>
 <body>
 
@@ -218,8 +218,45 @@
       <article class="why__card" data-reveal><svg class="ic" aria-hidden="true"><use href="#i-jar"/></svg><h3>Carefully Packed</h3><p>Food-grade glass and recyclable canisters. Zero synthetic preservatives.</p></article>
       <article class="why__card" data-reveal><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><h3>Talk to the Makers</h3><p>Questions about a product? Chat directly with our team on WhatsApp.</p></article>
     </div>
+
+    <!-- certificates: small previews; a click opens the full page in #certDialog (main.js) -->
+    <div class="certs" id="certificates">
+      <div class="certs__copy" data-reveal>
+        <h3>Certified &amp; verified</h3>
+        <p>Independently assessed for quality, and registered with India's food safety authority. Tap a certificate to see it in full.</p>
+      </div>
+      <ul class="certs__list">
+        <li class="cert" data-reveal>
+          <button class="cert__thumb" type="button" data-full="assets/img/certs/iso-9001-1600.jpg" aria-label="View the ISO 9001:2015 certificate full size">
+            <img src="assets/img/certs/iso-9001-320.jpg" alt="ISO 9001:2015 certificate of registration for Rishi Organics (Rangaa Roots), issued by QRO" width="320" height="453" loading="lazy">
+          </button>
+          <div class="cert__body">
+            <h4>ISO 9001:2015</h4>
+            <p>Quality Management System, assessed by QRO Certification</p>
+            <p class="cert__no">Cert. No. 3050260313157Q</p>
+            <a class="cert__verify" href="https://www.qrocert.org/" target="_blank" rel="noopener">Verify at qrocert.org <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="cert" data-reveal>
+          <button class="cert__thumb" type="button" data-full="assets/img/certs/fssai-1600.jpg" aria-label="View the FSSAI registration certificate full size">
+            <img src="assets/img/certs/fssai-320.jpg" alt="FSSAI registration certificate for Rishi Organics, Government of Tamil Nadu Food Safety Wing (personal details blurred)" width="320" height="453" loading="lazy">
+          </button>
+          <div class="cert__body">
+            <h4>FSSAI Registered</h4>
+            <p>Food Safety and Standards Authority of India</p>
+            <p class="cert__no">Reg. No. 22424431000361</p>
+            <a class="cert__verify" href="https://foscos.fssai.gov.in/" target="_blank" rel="noopener">Verify on FoSCoS <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
+
+<dialog class="lightbox" id="certDialog" aria-label="Certificate" data-lenis-prevent>
+  <button class="icon-btn lightbox__close" type="button" aria-label="Close" autofocus><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <img class="lightbox__img" alt="" width="1600" height="2263">
+</dialog>
 
 <!-- ============ REVIEWS ============ -->
 <section class="section reviews">
@@ -301,6 +338,6 @@
 <script src="assets/js/data.js?v=27" defer></script>
 <script src="assets/js/catalog.js?v=4" defer></script>
 <script src="assets/js/motion.js?v=25" defer></script>
-<script src="assets/js/main.js?v=29" defer></script>
+<script src="assets/js/main.js?v=30" defer></script>
 </body>
 </html>
